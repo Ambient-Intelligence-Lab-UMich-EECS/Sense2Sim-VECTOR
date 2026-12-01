@@ -1231,9 +1231,10 @@ body.nobar #dots { opacity: 0; pointer-events: none; }
 #preader .prh button { flex: none; height: 40px; min-width: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink); font: 600 16px/1 var(--font); cursor: pointer; }
 #preader .prh button:is(:hover, :focus-visible) { border-color: var(--accent); outline: none; }
 #preader .prx { font-size: 24px; padding: 0; }
-#preader .prb { --pw: 880px; flex: 1; min-height: 0; position: relative; overflow: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px; background: color-mix(in srgb, var(--ink) 9%, var(--bg)); outline: none; overscroll-behavior: contain; }
-#preader .pp { position: relative; flex: none; width: var(--pw); margin: 0 auto; background: #fff; box-shadow: 0 2px 10px rgb(0 0 0 / 22%); }
+#preader .prb { --paper-zoom: 1; flex: 1; min-height: 0; position: relative; overflow: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; padding: 22px; background: color-mix(in srgb, var(--ink) 9%, var(--bg)); outline: none; overscroll-behavior: contain; }
+#preader .pp { position: relative; flex: none; width: 880px; zoom: var(--paper-zoom); margin: 0 auto; background: #fff; box-shadow: 0 2px 10px rgb(0 0 0 / 22%); }
 #preader .pp img { display: block; width: 100%; height: 100%; }
+#preader .pp canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
 #preader .phl { position: absolute; border-radius: 3px; background: rgb(255 203 5 / 42%); box-shadow: 0 0 0 3px rgb(255 203 5 / 42%); mix-blend-mode: multiply; pointer-events: none; animation: phl 1.6s ease-out 1; }
 @keyframes phl { 0%, 30% { background: rgb(255 170 0 / 85%); box-shadow: 0 0 0 7px rgb(255 170 0 / 60%); } }
 /* a sentence the paper's pages hold: a click opens the paper at it */
@@ -1249,7 +1250,8 @@ body.nobar #dots { opacity: 0; pointer-events: none; }
 .unipaper .pg[hidden] { display: none; }
 .unipaper.real { padding: 0; background: #fff; }
 .unipaper.real > :not(.pg) { display: none; }
-@media (prefers-reduced-motion: reduce) { #pchip canvas, #pchip span, .pq.inpaper { transition: none; } #pchip.land::after, #preader .phl { animation: none; } }
+@media (prefers-reduced-motion: reduce) { #pchip canvas, #pchip span, .pq.inpaper { transition: none; } #pchip.land::after, #preader .pp canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#preader .phl { animation: none; } }
 
 /* ---------- a first visit's guide (js/tour.js): a card with two or three steps, a ring round what each speaks of ---------- */
 #tour { position: absolute; left: 630px; top: 860px; z-index: 62; width: 660px; box-sizing: border-box; display: grid; grid-template-columns: 1fr auto; gap: 12px 20px; align-items: center; padding: 18px 20px 18px 24px; border-radius: 16px; border: 1.5px solid var(--accent); background: var(--panel); box-shadow: 0 18px 50px rgb(0 0 0 / 35%); animation: tourin .3s cubic-bezier(.22, 1, .36, 1); }
@@ -2655,7 +2657,7 @@ a.ppill.kb:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--mea
 <button type="button" id="pchip" aria-label="Open the paper" hidden><canvas aria-hidden="true"></canvas><span>Open the paper</span></button>
 <div id="pveil" hidden></div>
 <div id="preader" role="dialog" aria-label="The paper" hidden>
-  <div class="prh"><b class="prt"></b><span class="prs"></span><button type="button" class="prz" aria-pressed="false">Zoom in</button><button type="button" class="prx" aria-label="Close">&times;</button></div>
+  <div class="prh"><b class="prt"></b><span class="prs"></span><button type="button" class="prz" aria-pressed="false">Zoom in</button><button type="button" class="pr3" aria-label="3× zoom" aria-pressed="false">3×</button><button type="button" class="prx" aria-label="Close">&times;</button></div>
   <div class="prb" tabindex="0"></div>
 </div>
 <!-- a first visit's guide (js/tour.js), and the button that shows it again on a page that offers it -->
@@ -7591,7 +7593,7 @@ const PAPER_MEDIA = {
 };
 // The paper's pages and where each of the page's sentences stands in them (tools/paper.mjs; do not edit; the
 // paper's own material: never in git). Read by template/js/paper.js.
-const PAPER_PAGES = {"n":28,"w":612,"h":792,"sizes":[[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792]],"quotes":{"a temperaturefield monitoring system that achieves high temperature sensing accuracy and fast response time using commercial sound playing recording devices":{"p":0,"r":[[0.1939,0.3865,0.6742,0.0147],[0.1319,0.4004,0.3126,0.0147]]},"most temperature sensors only measure the temperature at a single location":{"p":1,"r":[[0.1319,0.3742,0.5201,0.0164]]},"the wiring and deployment cost could be far more than the sensor hardware":{"p":1,"r":[[0.2443,0.4044,0.5231,0.0164]]},"while infrared cameras can capture temperature distribution they are still too expensive for environment monitoring applications":{"p":1,"r":[[0.6378,0.4648,0.2304,0.0164],[0.1319,0.4799,0.6465,0.0164]]},"each rfid can only measure the temperature at a single location as traditional temperature sensors":{"p":23,"r":[[0.5631,0.344,0.305,0.0164],[0.1319,0.3591,0.3704,0.0164]]},"due to the short distance between speakers and microphones acute only measures temperature around the device":{"p":23,"r":[[0.8264,0.4497,0.0418,0.0164],[0.1319,0.4648,0.7363,0.0164],[0.1319,0.4799,0.1212,0.0164]]},"most of existing systems use specialized and synchronized transceivers":{"p":23,"r":[[0.4669,0.661,0.4012,0.0164],[0.1319,0.6761,0.0801,0.0164]]},"the speed of sound increases by around 0 2 when the air temperature raises by one degree celsius at room temperature":{"p":4,"r":[[0.2598,0.5398,0.6084,0.0164],[0.1319,0.5549,0.1937,0.0164]]},"for a 60 cm path temperature change of 1 c at room temperature of 25 c yields a 3 02 μs difference in tof":{"p":2,"r":[[0.4331,0.4091,0.435,0.0164],[0.1319,0.4242,0.2856,0.0164]]},"a phase change of 2π at 19 khz carrier is equivalent to 52 6 μs in tof":{"p":4,"r":[[0.4935,0.7663,0.3747,0.0164],[0.1319,0.7814,0.0938,0.0164]]},"temperature distribution monitoring systems provide finegrained spatial temperature variation information of the target area":{"p":1,"r":[[0.7872,0.1629,0.081,0.0164],[0.1319,0.178,0.7388,0.0164]]},"the speed of sound is physically related to the air temperature":{"p":1,"r":[[0.3424,0.6459,0.4144,0.0164]]},"we can infer the temperature along a given path using the timeofflight tof measurements":{"p":1,"r":[[0.3329,0.661,0.5363,0.0164],[0.1319,0.6761,0.0943,0.0164]]},"we can reconstruct the temperature distribution using lineofsight los paths and reflected paths":{"p":1,"r":[[0.7175,0.7063,0.1506,0.0164],[0.1319,0.7214,0.7388,0.0164]]},"the speed of acoustic signal is physically determined by the air temperature which incurs almost no delay":{"p":3,"r":[[0.4579,0.1478,0.4105,0.0164],[0.1717,0.1629,0.287,0.0164]]},"we are actually measuring the temperature s harmonic mean along the propagation path":{"p":9,"r":[[0.7699,0.574,0.0987,0.0164],[0.1319,0.5891,0.4877,0.0164]]},"the tof along the path is a line integral":{"p":9,"r":[[0.5408,0.7704,0.2648,0.0164]]},"the weights are the length of the given path passing through the region":{"p":14,"r":[[0.1779,0.7376,0.5252,0.0164]]},"the interval between consecutive samples is 20 8μs which is far greater than the small change in tof":{"p":4,"r":[[0.4335,0.5851,0.4349,0.0164],[0.1319,0.6002,0.2482,0.0164]]},"traditional radon transform cannot be directly applied to our problem":{"p":10,"r":[[0.6792,0.4243,0.189,0.0164],[0.1319,0.4394,0.2796,0.0164]]},"the distribution information is completely lost in this case":{"p":11,"r":[[0.3298,0.4627,0.3929,0.0164]]},"in realworld scenarios we cannot get the acoustic paths in all desired angles with a small number of devices":{"p":2,"r":[[0.8545,0.6355,0.0136,0.0164],[0.1319,0.6506,0.7152,0.0164]]},"we combine the index of the crosscorrelation peak and the phase of the peak":{"p":6,"r":[[0.4822,0.5536,0.3859,0.0164],[0.1319,0.5687,0.1163,0.0164]]},"as a phase change of 2π at 19 khz carrier is equivalent to 52 6 μs in tof we can use the crosscorrelation result that has a resolution of 20 8 μs to determine how many 2π the phase has been changed":{"p":4,"r":[[0.471,0.7663,0.3971,0.0164],[0.1319,0.7814,0.7347,0.0164],[0.1319,0.7965,0.1938,0.0164]]},"key intermediate steps of signal processing":{"p":4,"r":[[0.3895,0.3228,0.2638,0.0147]]},"we can achieve a tof accuracy of 0 371μs":{"p":2,"r":[[0.5537,0.5147,0.2705,0.0164]]},"by removing the ambiguity of phase measurement using the coarsegrained correlation results we can achieve a tof accuracy of 0 371μs which is enough to capture temperature change of 0 12 c along a 60 cm path":{"p":2,"r":[[0.6679,0.4996,0.2002,0.0164],[0.1319,0.5147,0.7363,0.0164],[0.1319,0.5298,0.4748,0.0164]]},"the correlation peaks corresponding to paths with close tof will merge":{"p":7,"r":[[0.7683,0.6459,0.0998,0.0164],[0.1717,0.661,0.5695,0.0164]]},"we call this differential form of temperature changes as the dradon transform which has a similar formulation as the original radon transform":{"p":12,"r":[[0.1311,0.4843,0.7371,0.0164],[0.1319,0.4994,0.215,0.0164]]},"reconstructing temperature field":{"p":12,"r":[[0.4199,0.3373,0.2029,0.0147]]},"therefore our tof measurements are accurate enough to reconstruct the temperature distribution at a decimeterlevel resolution":{"p":12,"r":[[0.7414,0.7965,0.1272,0.0164],[0.1319,0.8116,0.7341,0.0164]]},"in most of realworld scenarios we cannot rotate the acoustic devices":{"p":13,"r":[[0.3346,0.6377,0.4557,0.0164]]},"different paths pass through the cells i e the four seats in different ways":{"p":15,"r":[[0.6513,0.2895,0.2168,0.0164],[0.1319,0.3046,0.2739,0.0164]]},"thus the number of paths is much larger than the number of cells and the linear equations are often overdetermined":{"p":15,"r":[[0.8046,0.5995,0.0636,0.0164],[0.1717,0.6146,0.6989,0.0164]]},"multipath at different temperatures in the car":{"p":14,"r":[[0.3817,0.2848,0.2793,0.0147]]},"we solve this linear regression problem by the least absolute shrinkage and selection operator lasso method or ridge regression depending on the scenarios":{"p":15,"r":[[0.1311,0.3499,0.7371,0.0164],[0.1319,0.365,0.3203,0.0164]]},"the variance of the errors is very large":{"p":22,"r":[[0.6161,0.6157,0.2521,0.0164]]},"finegrained phase estimation achieves submicrosecond time resolution using the phase of the carrier frequency at 19 khz":{"p":2,"r":[[0.5745,0.4845,0.2964,0.0164],[0.1319,0.4996,0.532,0.0164]]},"we choose to cancel the unknown delays by obtaining reciprocal measurements from both devices":{"p":6,"r":[[0.2211,0.6593,0.6496,0.0164]]},"the average temperature error of vector is smaller than 0 25 c and the maximum error is less than 0 9 c under different room temperatures":{"p":17,"r":[[0.1981,0.453,0.6701,0.0164],[0.1319,0.4681,0.2761,0.0164]]},"we need to perform interpolation on the sinogram to improve the accuracy":{"p":11,"r":[[0.2887,0.5382,0.4967,0.0164]]},"vector can measure the temperature on the los path with an error of 0 25 c and reconstruct the temperature distribution with a decimeterlevel spatial resolution":{"p":2,"r":[[0.3876,0.6959,0.4806,0.0164],[0.1319,0.711,0.6329,0.0164]]},"we cannot get the acoustic paths in all desired angles with a small number of devices":{"p":2,"r":[[0.2758,0.6506,0.5713,0.0164]]},"vector achieves an average temperature error of 0 44 c for temperature reconstruction of four seats in two different cars with one pair of transceivers":{"p":17,"r":[[0.1765,0.7661,0.6917,0.0164],[0.1319,0.7844,0.2748,0.0117]]},"vector can reliably measure the temperature when the devices are separated by 30 cm to 150 cm with room temperatures of 14 16 c":{"p":17,"r":[[0.554,0.4681,0.3141,0.0164],[0.1313,0.4831,0.5953,0.0164]]},"within the range of room temperature the temperature is not deviated from t 0 by a large value":{"p":11,"r":[[0.1311,0.7407,0.6358,0.0171]]},"the limited angle resolution reduces the accuracy of distribution estimation":{"p":11,"r":[[0.6809,0.4929,0.1873,0.0164],[0.1717,0.508,0.3191,0.0164]]},"vector can stay robust under audible environmental noises and highfrequency continuous wave noise":{"p":20,"r":[[0.4334,0.4079,0.4347,0.0164],[0.1319,0.423,0.26,0.0164]]},"continuous wave will add an constant value on the cir s magnitude and the influence can be canceled by the tof calculation process":{"p":20,"r":[[0.7952,0.3626,0.073,0.0164],[0.1313,0.3777,0.7369,0.0164],[0.1319,0.3928,0.0522,0.0164]]},"aother zc sequence will cause some noisy peaks on the cir and affect the phase and position of the los peak":{"p":20,"r":[[0.2579,0.3928,0.6103,0.0164],[0.1319,0.4079,0.1092,0.0164]]},"if the distance is less than 30 cm the two peaks merge together and the tof result is largely affected":{"p":19,"r":[[0.6238,0.4901,0.2462,0.0164],[0.1319,0.5052,0.4937,0.0164]]},"if the distance is longer than 30 cm the new peaks will not affect the los peak":{"p":19,"r":[[0.8342,0.475,0.0339,0.0164],[0.1319,0.4901,0.4879,0.0164]]},"the moving obstacles slightly affect the result due to the complex reflection patterns in certain frames even if they are 50 cm away from the los path":{"p":19,"r":[[0.6296,0.5052,0.2385,0.0164],[0.1319,0.5203,0.7363,0.0164],[0.1319,0.5354,0.0338,0.0164]]},"the range resolution can be improved by using longer frames with wider bandwidth":{"p":19,"r":[[0.1698,0.5354,0.5693,0.0164]]},"fig 16 b shows the result of this experiment and vector is robust to different device orientation setting":{"p":19,"r":[[0.6792,0.6656,0.189,0.0164],[0.1319,0.6807,0.4971,0.0164]]},"it could still provide an acceptable snr to support our application even in the 90 orientation setting":{"p":19,"r":[[0.395,0.6958,0.4731,0.0164],[0.1319,0.7109,0.203,0.0164]]},"with adequate number of microphones and speakers densely deployed on every angle e g separated by 30 it is possible to perform reconstruction without the rotation process":{"p":13,"r":[[0.4041,0.6528,0.4641,0.0164],[0.1717,0.6679,0.6989,0.0164]]},"error variation between hours is mainly caused by the small temperature fluctuation":{"p":16,"r":[[0.6733,0.7489,0.1948,0.0164],[0.1319,0.764,0.3679,0.0164]]},"the average temperature error of vector is smaller than 0 25 c":{"p":17,"r":[[0.1981,0.453,0.4324,0.0164]]},"vector can reliably measure the temperature when separated by 30 cm to 150 cm":{"p":17,"r":[[0.554,0.4681,0.3141,0.0164],[0.1313,0.4831,0.3369,0.0164]]},"vector achieves an average temperature error of 0 48 c for three seats":{"p":17,"r":[[0.1769,0.5309,0.4668,0.0164]]},"estimation error increases to around 2 c at high temperatures":{"p":18,"r":[[0.6037,0.7482,0.2644,0.0164],[0.1319,0.7633,0.1435,0.0164]]},"average detection time for vector and bme280 sensor are 2 56 s and 20 95 s":{"p":20,"r":[[0.4774,0.7963,0.3907,0.0164],[0.1319,0.8114,0.1121,0.0164]]},"when the temperature is unstable vector observes larger shortterm variance":{"p":8,"r":[[0.1717,0.7364,0.5223,0.0117]]},"our experiments only show the relative spacial temperature distribution":{"p":13,"r":[[0.1717,0.6075,0.478,0.0164]]},"their precision is coupled with the sampling rate because they do not leverage the phase information":{"p":23,"r":[[0.264,0.5856,0.6041,0.0164],[0.1319,0.6007,0.0847,0.0164]]},"acute only measures temperature around the device and can only infer coarsegrained roomlevel temperature distribution using interpolation on singlepoint measurements":{"p":23,"r":[[0.6389,0.4648,0.2292,0.0164],[0.1319,0.4799,0.7363,0.0164],[0.1319,0.495,0.21,0.0164]]}}};
+const PAPER_PAGES = {"pdf":"paper/paper.pdf","n":28,"w":612,"h":792,"sizes":[[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792],[612,792]],"quotes":{"a temperaturefield monitoring system that achieves high temperature sensing accuracy and fast response time using commercial sound playing recording devices":{"p":0,"r":[[0.1939,0.3865,0.6742,0.0147],[0.1319,0.4004,0.3126,0.0147]]},"most temperature sensors only measure the temperature at a single location":{"p":1,"r":[[0.1319,0.3742,0.5201,0.0164]]},"the wiring and deployment cost could be far more than the sensor hardware":{"p":1,"r":[[0.2443,0.4044,0.5231,0.0164]]},"while infrared cameras can capture temperature distribution they are still too expensive for environment monitoring applications":{"p":1,"r":[[0.6378,0.4648,0.2304,0.0164],[0.1319,0.4799,0.6465,0.0164]]},"each rfid can only measure the temperature at a single location as traditional temperature sensors":{"p":23,"r":[[0.5631,0.344,0.305,0.0164],[0.1319,0.3591,0.3704,0.0164]]},"due to the short distance between speakers and microphones acute only measures temperature around the device":{"p":23,"r":[[0.8264,0.4497,0.0418,0.0164],[0.1319,0.4648,0.7363,0.0164],[0.1319,0.4799,0.1212,0.0164]]},"most of existing systems use specialized and synchronized transceivers":{"p":23,"r":[[0.4669,0.661,0.4012,0.0164],[0.1319,0.6761,0.0801,0.0164]]},"the speed of sound increases by around 0 2 when the air temperature raises by one degree celsius at room temperature":{"p":4,"r":[[0.2598,0.5398,0.6084,0.0164],[0.1319,0.5549,0.1937,0.0164]]},"for a 60 cm path temperature change of 1 c at room temperature of 25 c yields a 3 02 μs difference in tof":{"p":2,"r":[[0.4331,0.4091,0.435,0.0164],[0.1319,0.4242,0.2856,0.0164]]},"a phase change of 2π at 19 khz carrier is equivalent to 52 6 μs in tof":{"p":4,"r":[[0.4935,0.7663,0.3747,0.0164],[0.1319,0.7814,0.0938,0.0164]]},"temperature distribution monitoring systems provide finegrained spatial temperature variation information of the target area":{"p":1,"r":[[0.7872,0.1629,0.081,0.0164],[0.1319,0.178,0.7388,0.0164]]},"the speed of sound is physically related to the air temperature":{"p":1,"r":[[0.3424,0.6459,0.4144,0.0164]]},"we can infer the temperature along a given path using the timeofflight tof measurements":{"p":1,"r":[[0.3329,0.661,0.5363,0.0164],[0.1319,0.6761,0.0943,0.0164]]},"we can reconstruct the temperature distribution using lineofsight los paths and reflected paths":{"p":1,"r":[[0.7175,0.7063,0.1506,0.0164],[0.1319,0.7214,0.7388,0.0164]]},"the speed of acoustic signal is physically determined by the air temperature which incurs almost no delay":{"p":3,"r":[[0.4579,0.1478,0.4105,0.0164],[0.1717,0.1629,0.287,0.0164]]},"we are actually measuring the temperature s harmonic mean along the propagation path":{"p":9,"r":[[0.7699,0.574,0.0987,0.0164],[0.1319,0.5891,0.4877,0.0164]]},"the tof along the path is a line integral":{"p":9,"r":[[0.5408,0.7704,0.2648,0.0164]]},"the weights are the length of the given path passing through the region":{"p":14,"r":[[0.1779,0.7376,0.5252,0.0164]]},"the interval between consecutive samples is 20 8μs which is far greater than the small change in tof":{"p":4,"r":[[0.4335,0.5851,0.4349,0.0164],[0.1319,0.6002,0.2482,0.0164]]},"traditional radon transform cannot be directly applied to our problem":{"p":10,"r":[[0.6792,0.4243,0.189,0.0164],[0.1319,0.4394,0.2796,0.0164]]},"the distribution information is completely lost in this case":{"p":11,"r":[[0.3298,0.4627,0.3929,0.0164]]},"in realworld scenarios we cannot get the acoustic paths in all desired angles with a small number of devices":{"p":2,"r":[[0.8545,0.6355,0.0136,0.0164],[0.1319,0.6506,0.7152,0.0164]]},"we combine the index of the crosscorrelation peak and the phase of the peak":{"p":6,"r":[[0.4822,0.5536,0.3859,0.0164],[0.1319,0.5687,0.1163,0.0164]]},"as a phase change of 2π at 19 khz carrier is equivalent to 52 6 μs in tof we can use the crosscorrelation result that has a resolution of 20 8 μs to determine how many 2π the phase has been changed":{"p":4,"r":[[0.471,0.7663,0.3971,0.0164],[0.1319,0.7814,0.7347,0.0164],[0.1319,0.7965,0.1938,0.0164]]},"key intermediate steps of signal processing":{"p":4,"r":[[0.3895,0.3228,0.2638,0.0147]]},"we can achieve a tof accuracy of 0 371μs":{"p":2,"r":[[0.5537,0.5147,0.2705,0.0164]]},"by removing the ambiguity of phase measurement using the coarsegrained correlation results we can achieve a tof accuracy of 0 371μs which is enough to capture temperature change of 0 12 c along a 60 cm path":{"p":2,"r":[[0.6679,0.4996,0.2002,0.0164],[0.1319,0.5147,0.7363,0.0164],[0.1319,0.5298,0.4748,0.0164]]},"the correlation peaks corresponding to paths with close tof will merge":{"p":7,"r":[[0.7683,0.6459,0.0998,0.0164],[0.1717,0.661,0.5695,0.0164]]},"we call this differential form of temperature changes as the dradon transform which has a similar formulation as the original radon transform":{"p":12,"r":[[0.1311,0.4843,0.7371,0.0164],[0.1319,0.4994,0.215,0.0164]]},"reconstructing temperature field":{"p":12,"r":[[0.4199,0.3373,0.2029,0.0147]]},"therefore our tof measurements are accurate enough to reconstruct the temperature distribution at a decimeterlevel resolution":{"p":12,"r":[[0.7414,0.7965,0.1272,0.0164],[0.1319,0.8116,0.7341,0.0164]]},"in most of realworld scenarios we cannot rotate the acoustic devices":{"p":13,"r":[[0.3346,0.6377,0.4557,0.0164]]},"different paths pass through the cells i e the four seats in different ways":{"p":15,"r":[[0.6513,0.2895,0.2168,0.0164],[0.1319,0.3046,0.2739,0.0164]]},"thus the number of paths is much larger than the number of cells and the linear equations are often overdetermined":{"p":15,"r":[[0.8046,0.5995,0.0636,0.0164],[0.1717,0.6146,0.6989,0.0164]]},"multipath at different temperatures in the car":{"p":14,"r":[[0.3817,0.2848,0.2793,0.0147]]},"we solve this linear regression problem by the least absolute shrinkage and selection operator lasso method or ridge regression depending on the scenarios":{"p":15,"r":[[0.1311,0.3499,0.7371,0.0164],[0.1319,0.365,0.3203,0.0164]]},"the variance of the errors is very large":{"p":22,"r":[[0.6161,0.6157,0.2521,0.0164]]},"finegrained phase estimation achieves submicrosecond time resolution using the phase of the carrier frequency at 19 khz":{"p":2,"r":[[0.5745,0.4845,0.2964,0.0164],[0.1319,0.4996,0.532,0.0164]]},"we choose to cancel the unknown delays by obtaining reciprocal measurements from both devices":{"p":6,"r":[[0.2211,0.6593,0.6496,0.0164]]},"the average temperature error of vector is smaller than 0 25 c and the maximum error is less than 0 9 c under different room temperatures":{"p":17,"r":[[0.1981,0.453,0.6701,0.0164],[0.1319,0.4681,0.2761,0.0164]]},"we need to perform interpolation on the sinogram to improve the accuracy":{"p":11,"r":[[0.2887,0.5382,0.4967,0.0164]]},"vector can measure the temperature on the los path with an error of 0 25 c and reconstruct the temperature distribution with a decimeterlevel spatial resolution":{"p":2,"r":[[0.3876,0.6959,0.4806,0.0164],[0.1319,0.711,0.6329,0.0164]]},"we cannot get the acoustic paths in all desired angles with a small number of devices":{"p":2,"r":[[0.2758,0.6506,0.5713,0.0164]]},"vector achieves an average temperature error of 0 44 c for temperature reconstruction of four seats in two different cars with one pair of transceivers":{"p":17,"r":[[0.1765,0.7661,0.6917,0.0164],[0.1319,0.7844,0.2748,0.0117]]},"vector can reliably measure the temperature when the devices are separated by 30 cm to 150 cm with room temperatures of 14 16 c":{"p":17,"r":[[0.554,0.4681,0.3141,0.0164],[0.1313,0.4831,0.5953,0.0164]]},"within the range of room temperature the temperature is not deviated from t 0 by a large value":{"p":11,"r":[[0.1311,0.7407,0.6358,0.0171]]},"the limited angle resolution reduces the accuracy of distribution estimation":{"p":11,"r":[[0.6809,0.4929,0.1873,0.0164],[0.1717,0.508,0.3191,0.0164]]},"vector can stay robust under audible environmental noises and highfrequency continuous wave noise":{"p":20,"r":[[0.4334,0.4079,0.4347,0.0164],[0.1319,0.423,0.26,0.0164]]},"continuous wave will add an constant value on the cir s magnitude and the influence can be canceled by the tof calculation process":{"p":20,"r":[[0.7952,0.3626,0.073,0.0164],[0.1313,0.3777,0.7369,0.0164],[0.1319,0.3928,0.0522,0.0164]]},"aother zc sequence will cause some noisy peaks on the cir and affect the phase and position of the los peak":{"p":20,"r":[[0.2579,0.3928,0.6103,0.0164],[0.1319,0.4079,0.1092,0.0164]]},"if the distance is less than 30 cm the two peaks merge together and the tof result is largely affected":{"p":19,"r":[[0.6238,0.4901,0.2462,0.0164],[0.1319,0.5052,0.4937,0.0164]]},"if the distance is longer than 30 cm the new peaks will not affect the los peak":{"p":19,"r":[[0.8342,0.475,0.0339,0.0164],[0.1319,0.4901,0.4879,0.0164]]},"the moving obstacles slightly affect the result due to the complex reflection patterns in certain frames even if they are 50 cm away from the los path":{"p":19,"r":[[0.6296,0.5052,0.2385,0.0164],[0.1319,0.5203,0.7363,0.0164],[0.1319,0.5354,0.0338,0.0164]]},"the range resolution can be improved by using longer frames with wider bandwidth":{"p":19,"r":[[0.1698,0.5354,0.5693,0.0164]]},"fig 16 b shows the result of this experiment and vector is robust to different device orientation setting":{"p":19,"r":[[0.6792,0.6656,0.189,0.0164],[0.1319,0.6807,0.4971,0.0164]]},"it could still provide an acceptable snr to support our application even in the 90 orientation setting":{"p":19,"r":[[0.395,0.6958,0.4731,0.0164],[0.1319,0.7109,0.203,0.0164]]},"with adequate number of microphones and speakers densely deployed on every angle e g separated by 30 it is possible to perform reconstruction without the rotation process":{"p":13,"r":[[0.4041,0.6528,0.4641,0.0164],[0.1717,0.6679,0.6989,0.0164]]},"error variation between hours is mainly caused by the small temperature fluctuation":{"p":16,"r":[[0.6733,0.7489,0.1948,0.0164],[0.1319,0.764,0.3679,0.0164]]},"the average temperature error of vector is smaller than 0 25 c":{"p":17,"r":[[0.1981,0.453,0.4324,0.0164]]},"vector can reliably measure the temperature when separated by 30 cm to 150 cm":{"p":17,"r":[[0.554,0.4681,0.3141,0.0164],[0.1313,0.4831,0.3369,0.0164]]},"vector achieves an average temperature error of 0 48 c for three seats":{"p":17,"r":[[0.1769,0.5309,0.4668,0.0164]]},"estimation error increases to around 2 c at high temperatures":{"p":18,"r":[[0.6037,0.7482,0.2644,0.0164],[0.1319,0.7633,0.1435,0.0164]]},"average detection time for vector and bme280 sensor are 2 56 s and 20 95 s":{"p":20,"r":[[0.4774,0.7963,0.3907,0.0164],[0.1319,0.8114,0.1121,0.0164]]},"when the temperature is unstable vector observes larger shortterm variance":{"p":8,"r":[[0.1717,0.7364,0.5223,0.0117]]},"our experiments only show the relative spacial temperature distribution":{"p":13,"r":[[0.1717,0.6075,0.478,0.0164]]},"their precision is coupled with the sampling rate because they do not leverage the phase information":{"p":23,"r":[[0.264,0.5856,0.6041,0.0164],[0.1319,0.6007,0.0847,0.0164]]},"acute only measures temperature around the device and can only infer coarsegrained roomlevel temperature distribution using interpolation on singlepoint measurements":{"p":23,"r":[[0.6389,0.4648,0.2292,0.0164],[0.1319,0.4799,0.7363,0.0164],[0.1319,0.495,0.21,0.0164]]}}};
 PAPER_PAGES.pages = ["paper/p01.jpg","paper/p02.jpg","paper/p03.jpg","paper/p04.jpg","paper/p05.jpg","paper/p06.jpg","paper/p07.jpg","paper/p08.jpg","paper/p09.jpg","paper/p10.jpg","paper/p11.jpg","paper/p12.jpg","paper/p13.jpg","paper/p14.jpg","paper/p15.jpg","paper/p16.jpg","paper/p17.jpg","paper/p18.jpg","paper/p19.jpg","paper/p20.jpg","paper/p21.jpg","paper/p22.jpg","paper/p23.jpg","paper/p24.jpg","paper/p25.jpg","paper/p26.jpg","paper/p27.jpg","paper/p28.jpg"];
 // ================================================================ the windows a model names
 // A page's window (panel[name]) is a function that draws it, or one of the
@@ -11782,7 +11784,56 @@ const PCHIP = { x: 1822, y: 26, w: 60, h: 78 }; // the chip's place on the stage
 const pchip = document.getElementById("pchip"), preader = document.getElementById("preader"), pveil = document.getElementById("pveil");
 const prb = preader.querySelector(".prb"), prz = preader.querySelector(".prz");
 const P_FIT = 880, P_READ = 1560; // a page's width in the reader: the whole page, or wide enough to read a column
-let ptitle = null, pOpen = false, pZoom = false, pDivs = null;
+const pr3 = preader.querySelector(".pr3");
+let ptitle = null, pOpen = false, pZoom = 1, pDivs = null;
+const PDF_JS = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/";
+let pDocument;
+const pVisible = new Set(), pRenders = new Map();
+
+function paperDocument() {
+  if (!pDocument) pDocument = import(PDF_JS + "pdf.min.mjs").then(pdfjs => {
+    pdfjs.GlobalWorkerOptions.workerSrc = PDF_JS + "pdf.worker.min.mjs";
+    return pdfjs.getDocument(new URL(PAPER.pdf, document.baseURI).href).promise;
+  });
+  return pDocument;
+}
+
+function paperRelease(d) {
+  pRenders.get(d)?.task?.cancel();
+  pRenders.delete(d);
+  d.querySelector("canvas")?.remove();
+}
+
+// Keep a bitmap only for pages in view. A completed draw replaces the preview
+// (or the previous zoom) only if the reader still wants that page and scale.
+async function paperDraw(d) {
+  if (!pOpen) return;
+  const width = Math.ceil(Math.max(d.clientWidth * pZoom, d.getBoundingClientRect().width) * devicePixelRatio);
+  if (pRenders.get(d)?.width === width) return;
+  pRenders.get(d)?.task?.cancel();
+  const job = { width };
+  pRenders.set(d, job);
+  try {
+    const doc = await paperDocument();
+    if (pRenders.get(d) !== job) return;
+    const page = await doc.getPage(Number(d.dataset.page));
+    if (pRenders.get(d) !== job) return;
+    const viewport = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width });
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = Math.ceil(viewport.height);
+    canvas.setAttribute("aria-hidden", "true");
+    job.task = page.render({ canvasContext: canvas.getContext("2d"), viewport });
+    await job.task.promise;
+    if (pRenders.get(d) !== job) return;
+    d.querySelector("canvas")?.remove();
+    d.querySelector("img").after(canvas);
+  } catch (error) {
+    if (pRenders.get(d) !== job) return;
+    paperRelease(d);
+    console.warn("Using the paper preview:", error.message);
+  }
+}
 // a sentence's words as tools/lib/quote.mjs reads them (tools/paper.mjs, keyOf): the key it is found under
 const pKey = (s) => (s.normalize("NFKC").replace(/­/g, "").replace(/(?<=\p{L})[-‐‑](?=\p{L})/gu, "").replace(/\[\s*\d+(?:\s*[,–-]\s*\d+)*\s*\]/g, " ").toLowerCase().match(/[\p{L}\p{N}]+/gu) || []).join(" ");
 const pMoves = () => !reduce && !(navigator.webdriver && !(window.__sw || {}).fly);
@@ -11790,13 +11841,37 @@ const P_EASE = "cubic-bezier(.22, 1, .36, 1)";
 
 function paperBuild() {
   if (pDivs) return;
+  const observer = PAPER.pdf && typeof IntersectionObserver !== "undefined" && new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (isIntersecting && pOpen) { pVisible.add(target); paperDraw(target); }
+      else { pVisible.delete(target); paperRelease(target); }
+    }
+  }, { root: prb });
   pDivs = PAPER.pages.map((src, i) => {
     const d = document.createElement("div"), im = document.createElement("img"), [w, h] = (PAPER.sizes && PAPER.sizes[i]) || [PAPER.w, PAPER.h];
     d.className = "pp"; d.style.aspectRatio = `${w} / ${h}`; im.alt = `The paper, page ${i + 1}`; im.loading = "lazy"; im.decoding = "async"; im.src = src;
-    d.appendChild(im); prb.appendChild(d); return d;
+    d.dataset.page = i + 1;
+    d.appendChild(im); prb.appendChild(d);
+    if (observer) observer.observe(d);
+    return d;
   });
 }
-function paperZoom(z) { pZoom = z; prb.style.setProperty("--pw", (z ? P_READ : P_FIT) + "px"); prz.textContent = z ? "Whole page" : "Zoom in"; prz.setAttribute("aria-pressed", String(z)); }
+function paperZoom(z) {
+  pZoom = z;
+  prb.style.setProperty("--paper-zoom", z);
+  prz.textContent = z === 1 ? "Zoom in" : "Whole page";
+  prz.setAttribute("aria-pressed", String(z !== 1));
+  pr3.setAttribute("aria-pressed", String(z === 3));
+  for (const d of pVisible) paperDraw(d);
+}
+
+// Page and reader rectangles share the deck transform. Scroll distances are in
+// the reader's own CSS pixels even when the whole stage is scaled to the window.
+function paperAim(d, x, y, anchor = 0.5) {
+  const page = d.getBoundingClientRect(), view = prb.getBoundingClientRect(), scale = view.width / prb.offsetWidth;
+  prb.scrollLeft += (page.left + page.width * x - view.left) / scale - prb.clientWidth / 2;
+  prb.scrollTop += (page.top + page.height * y - view.top) / scale - prb.clientHeight * anchor;
+}
 // the reader's box as it starts from, or ends at, the chip
 const paperFromChip = () => `translate(${PCHIP.x - preader.offsetLeft}px, ${PCHIP.y - preader.offsetTop}px) scale(${PCHIP.w / preader.offsetWidth}, ${PCHIP.h / preader.offsetHeight})`;
 // open the paper: at a sentence's passage (its key, and the source the page gives it), or at its first page
@@ -11805,25 +11880,23 @@ function paperOpen(key, src) {
   paperBuild();
   const at = key ? PAPER.quotes[key] : null;
   for (const x of prb.querySelectorAll(".phl")) x.remove();
-  paperZoom(!!at);
   preader.querySelector(".prs").textContent = at ? `${src ? src + " · " : ""}page ${at.p + 1} of ${PAPER.n}` : `${PAPER.n} pages`;
   const was = pOpen; pOpen = true;
   preader.hidden = false; pveil.hidden = false; pchip.classList.add("gone");
-  let first = null;
+  paperZoom(at ? P_READ / P_FIT : 1);
   if (at) for (const [p, rs] of [[at.p, at.r], ...Object.entries(at.more || {})]) for (const r of rs) {
     const m = document.createElement("i"); m.className = "phl";
     m.style.cssText = `left:${(r[0] * 100).toFixed(2)}%;top:${(r[1] * 100).toFixed(2)}%;width:${(r[2] * 100).toFixed(2)}%;height:${(r[3] * 100).toFixed(2)}%`;
-    pDivs[+p].appendChild(m); if (!first) first = m;
+    pDivs[+p].appendChild(m);
   }
   if (at) {
     // the passage in the reader's middle: its lines on its first page
     const d = pDivs[at.p], x0 = Math.min(...at.r.map((r) => r[0])), x1 = Math.max(...at.r.map((r) => r[0] + r[2])), y0 = Math.min(...at.r.map((r) => r[1])), y1 = Math.max(...at.r.map((r) => r[1] + r[3]));
-    prb.scrollLeft = d.offsetLeft + ((x0 + x1) / 2) * d.offsetWidth - prb.clientWidth / 2;
     // (a figure's caption stands under it, a table's or an algorithm's title over it: the caption low or high in the
     // reader, so that what it names is in view with it; the user, 2026-11-15 20:40Z: a figure's reference opens the
     // paper at the figure, as a sentence's does at the sentence)
     const cap = /^fig/i.test(src || "") ? 0.86 : /^(table|alg)/i.test(src || "") ? 0.14 : 0.5;
-    prb.scrollTop = d.offsetTop + ((y0 + y1) / 2) * d.offsetHeight - prb.clientHeight * cap;
+    paperAim(d, (x0 + x1) / 2, (y0 + y1) / 2, cap);
   } else { prb.scrollLeft = 0; prb.scrollTop = 0; }
   if (!was && pMoves()) {
     preader.animate([{ transform: paperFromChip(), opacity: 0.4 }, { transform: "none", opacity: 1 }], { duration: 480, easing: P_EASE });
@@ -11908,13 +11981,16 @@ if (PAPER) {
   pchip.addEventListener("click", (e) => { e.stopPropagation(); paperOpen(null); });
   pveil.addEventListener("click", (e) => { e.stopPropagation(); paperClose(); });
   preader.querySelector(".prx").addEventListener("click", (e) => { e.stopPropagation(); paperClose(); });
-  prz.addEventListener("click", (e) => {
-    e.stopPropagation();
-    // the same point of the paper stays in the reader's middle
-    const w0 = pZoom ? P_READ : P_FIT, cx = (prb.scrollLeft + prb.clientWidth / 2) / prb.scrollWidth, cy = (prb.scrollTop + prb.clientHeight / 2) / prb.scrollHeight;
-    paperZoom(!pZoom);
-    if (w0) { prb.scrollLeft = cx * prb.scrollWidth - prb.clientWidth / 2; prb.scrollTop = cy * prb.scrollHeight - prb.clientHeight / 2; }
-  });
+  function zoomAtCenter(z) {
+    const view = prb.getBoundingClientRect(), cx = view.left + view.width / 2, cy = view.top + view.height / 2;
+    const d = pDivs.find(el => el.getBoundingClientRect().bottom >= cy) || pDivs.at(-1);
+    const box = d.getBoundingClientRect(), x = (cx - box.left) / box.width, y = (cy - box.top) / box.height;
+    paperZoom(z);
+    paperAim(d, x, y);
+  }
+  prz.addEventListener("click", () => zoomAtCenter(pZoom === 1 ? P_READ / P_FIT : 1));
+  pr3.addEventListener("click", () => zoomAtCenter(pZoom === 3 ? 1 : 3));
+  addEventListener("resize", () => { for (const d of pVisible) paperDraw(d); });
   // the reader keeps its own pointer, wheel and click: the page under it does not turn, and its scene is not dragged
   for (const el of [preader, pveil, pchip]) for (const t of ["pointerdown", "pointermove", "pointerup", "wheel", "click", "touchstart"]) el.addEventListener(t, (e) => e.stopPropagation(), { passive: true });
   // Escape closes it; while it is open the keys are the reader's (they scroll it), not the deck's
@@ -15249,7 +15325,7 @@ const FB_H2C = "https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2can
 const PAGE_THUMBS = {"about":"thumbs/about.jpg","all":"thumbs/all.jpg","c1":"thumbs/c1.jpg","c2":"thumbs/c2.jpg","c3":"thumbs/c3.jpg","demo":"thumbs/demo.jpg","exp-ablation":"thumbs/exp-ablation.jpg","exp-array":"thumbs/exp-array.jpg","exp-general":"thumbs/exp-general.jpg","exp-kg":"thumbs/exp-kg.jpg","exp-kg2":"thumbs/exp-kg2.jpg","exp-physics":"thumbs/exp-physics.jpg","exp-related":"thumbs/exp-related.jpg","exp-world":"thumbs/exp-world.jpg","explore":"thumbs/explore.jpg","gap":"thumbs/gap.jpg","how":"thumbs/how.jpg","idea":"thumbs/idea.jpg","inuse":"thumbs/inuse.jpg","level-1":"thumbs/level-1.jpg","motivation":"thumbs/motivation.jpg","open":"thumbs/open.jpg","s1":"thumbs/s1.jpg","s2":"thumbs/s2.jpg","s3":"thumbs/s3.jpg","see-2":"thumbs/see-2.jpg","see":"thumbs/see.jpg","sense2sim":"thumbs/sense2sim.jpg","sim-real":"thumbs/sim-real.jpg","start-2":"thumbs/start-2.jpg","start":"thumbs/start.jpg","terms":"thumbs/terms.jpg","title":"thumbs/title.jpg","use":"thumbs/use.jpg","who":"thumbs/who.jpg"};
 // what each answer says it came from: the simulation (its repository's name, Sense2Sim-<paper>), the kit's version and
 // the kind of reader (as picked on the first page, or the default kind marked "not picked"); tools/site.mjs fills S2S_SITE
-const S2S_SITE = {"name":"Sense2Sim-VECTOR","kit":"6.0.0-alpha.91","title":"VECTOR: Velocity Based Temperature-field Monitoring with Distributed Acoustic Devices","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-VECTOR/","build":"20261201T121405","opening":true};
+const S2S_SITE = {"name":"Sense2Sim-VECTOR","kit":"6.0.0-alpha.93","title":"VECTOR: Velocity Based Temperature-field Monitoring with Distributed Acoustic Devices","url":"https://ambient-intelligence-lab-umich-eecs.github.io/Sense2Sim-VECTOR/","build":"20261201T211946","opening":true};
 const s2sSite = () => S2S_SITE.name || (location.pathname.match(/\/(Sense2Sim-[^/]+)\//) || [])[1] || document.title;
 // (with the page's build: a note names the very version it was written on, so a step moved since can be found; the owner, 2026-11-28)
 const s2sKit = () => [S2S_SITE.kit, S2S_SITE.build].filter(Boolean).join(" · ");
